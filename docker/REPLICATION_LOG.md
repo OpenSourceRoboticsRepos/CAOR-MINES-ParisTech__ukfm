@@ -86,7 +86,8 @@ Logs are in `/data/ecervera/replication_scratch/CAOR-MINES-ParisTech__ukfm/` (`b
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2020/repos/CAOR-MINES-ParisTech__ukfm
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/CAOR-MINES-ParisTech__ukfm.git
+cd CAOR-MINES-ParisTech__ukfm
 docker build --progress=plain -t osrr/caor-mines-paristech__ukfm:demo .
 docker run --rm --name osrr_ukfm -v $PWD/out:/out osrr/caor-mines-paristech__ukfm:demo
 # paper-scale benchmarks (100 Monte-Carlo runs each, all four problems; much longer):
