@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/run_demo.py, docker/octave_demo.m, docker/octave_stubs/localization_results_plot.m
 base_image: python:3.7-slim-bookworm
-gpu_required: no
+gpu_required: "no"
 data: bundled (wifibot and KITTI IMU/GNSS text files in python/examples/data; others simulated)
 demo: runs all 7 Python examples (simulated + wifibot + KITTI IMU-GNSS), the 2D localization Monte-Carlo benchmark (UKF, left/right SE(2) UKF, EKF, IEKF; N_mc=10) and the MATLAB localization tutorial under GNU Octave; PNG figures to /out
 run_command: docker build --progress=plain -t osrr/caor-mines-paristech__ukfm:demo . && docker run --rm --name osrr_ukfm -v $PWD/out:/out osrr/caor-mines-paristech__ukfm:demo
 result: success
-result_detail: 7/7 Python examples + localization benchmark ran (28 figures), left/right SE(2) UKF pos RMSE 0.36 m vs EKF 0.53 m, NEES ~0.6-0.8 vs EKF 3.2/90; Octave main_localization pos RMSE 0.070 m; FINAL RESULT: PASS
-fixes: text.usetex disabled (no LaTeX in image) by patching ukfm.set_matplotlib_config at runtime; Agg backend and figures saved to PNG; N_mc reduced in memory 100->10; editable pip install so models find ../../examples/data; Octave: shadow localization_results_plot (MATLAB-only abbreviated property 'interprete')
+result_detail: "7/7 Python examples + localization benchmark ran (28 figures), left/right SE(2) UKF pos RMSE 0.36 m vs EKF 0.53 m, NEES ~0.6-0.8 vs EKF 3.2/90; Octave main_localization pos RMSE 0.070 m; FINAL RESULT: PASS"
+fixes: "text.usetex disabled (no LaTeX in image) by patching ukfm.set_matplotlib_config at runtime; Agg backend and figures saved to PNG; N_mc reduced in memory 100->10; editable pip install so models find ../../examples/data; Octave: shadow localization_results_plot (MATLAB-only abbreviated property 'interprete')"
 image_size: 953 MB
 build_minutes: 10
 work_minutes: 55
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
