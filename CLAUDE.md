@@ -55,3 +55,10 @@ docker run --rm --name osrr_ukfm -v $PWD/out:/out osrr/caor-mines-paristech__ukf
 - `octave_demo.m` runs `matlab/examples/main_localization.m` under Octave and prints its RMSE. The upstream plot function uses the MATLAB-only abbreviated property `interprete`, so it is shadowed by a no-op stub in `docker/octave_stubs/`.
 - Full run takes ~6.5 min on CPU; `imugnss` (KITTI IMU+GNSS, JUKF) alone takes ~4-5 min.
 - Final line: `[demo] FINAL RESULT: PASS|FAIL`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/caor-mines-paristech__ukfm:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/caor-mines-paristech__ukfm:demo osrr/caor-mines-paristech__ukfm:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
